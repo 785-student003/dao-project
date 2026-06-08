@@ -85,7 +85,7 @@ public class ItemDAO2 {
 		} 
 	}
 
-	public int addItem(String name, int price) throws DAOException {
+	public int addItem(String name, String price) throws DAOException {
 		// SQL文の作成
 		String sql = "INSERT INTO item(name, price) VALUES(?, ?)";
 		
@@ -95,7 +95,7 @@ public class ItemDAO2 {
 			 PreparedStatement st = con.prepareStatement(sql);) {
 			// 商品名と値段の指定
 			st.setString(1, name);
-			st.setInt(2, price);
+			st.setInt(2, Integer.parseInt(price));
 			// SQLの実行
 			int rows = st.executeUpdate();
 			return rows;
@@ -104,17 +104,39 @@ public class ItemDAO2 {
 			throw new DAOException("レコードの操作に失敗しました。");
 		} 
 	}
-
-	public List<ItemBean> findByPrice(int lePrice) throws DAOException {
-		// SQL文の作成
-		String sql = "SELECT * FROM item WHERE price <= ?";
+	public List<ItemBean> findByName(String name) {
+		String sql = "";
 		
+	}
+
+	public List<ItemBean> findByPrice(int price1,int price2) throws DAOException {
+		// SQL文の作成
+		String sql = "";
+		if(price1 > 0) {
+			sql = "SELECT * FROM item WHERE price >= ?";
+		}
+		else if(price2 < 0) {
+			sql = "SELECT * FROM item WHERE price BETWEEN 0 AND ?";
+		}
+		else {
+			sql = "SELECT * FROM item WHERE price BETWEEN ? AND ?";
+		}		
 		try (// データベースへの接続
 			 Connection con = DriverManager.getConnection(url, user, pass);
 			 // PreparedStatementオブジェクトの取得
 			 PreparedStatement st = con.prepareStatement(sql);) {
 			// 値段のセット
-			st.setInt(1, lePrice);
+			if(price1 > 0) {
+				st.setInt(1, price2);
+			}
+			else if(price2 > 0) {
+				st.setInt(1, price1);
+			}
+			else {
+				st.setInt(1, price1);
+				st.setInt(2, price2);
+			}	
+			
 			
 			try (// SQLの実行
 				 ResultSet rs = st.executeQuery();) {
@@ -157,4 +179,6 @@ public class ItemDAO2 {
 			throw new DAOException("レコードの操作に失敗しました。");
 		} 
 	}
+
+	
 }

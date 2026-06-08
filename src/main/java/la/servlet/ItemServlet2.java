@@ -9,7 +9,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import la.bean.ItemBean;
 import la.dao.DAOException;
 import la.dao.ItemDAO2;
@@ -35,7 +34,7 @@ public class ItemServlet2 extends HttpServlet {
 			// addは追加
 			else if (action.equals("add")) {
 				String name = request.getParameter("name");
-				int price = Integer.parseInt(request.getParameter("price"));
+				String price = request.getParameter("price");
 				dao.addItem(name, price);
 				// 追加後、全レコード表示
 				List<ItemBean> list = dao.findAll();
@@ -58,10 +57,25 @@ public class ItemServlet2 extends HttpServlet {
 			}
 			// searchは検索
 			else if (action.equals("search")) {
-				int price = Integer.parseInt(request.getParameter("price"));
-				List<ItemBean>list = dao.findByPrice(price);
+				@SuppressWarnings("unused")
+				String name = "";
+				int price1 = 0;
+				int price2 = 0;
+				try {
+				name = request.getParameter("name");
+				String price1string = request.getParameter("minPrice");
+				String price2string = request.getParameter("maxPrice");
+				price1 = Integer.parseInt(price1string);
+				price2 = Integer.parseInt(price2string);
+				} catch(NumberFormatException e){
+					e.printStackTrace();					
+				}
+				List<ItemBean>list1 = dao.findByName(name);
+				List<ItemBean>list2 = dao.findByPrice(price1,price2);
 				// Listをリクエストスコープに入れてJSPへフォーワードする
-				request.setAttribute("items", list);
+				request.setAttribute("items", list1);
+				gotoPage(request, response, "/showItem2.jsp");
+				request.setAttribute("items", list2);
 				gotoPage(request, response, "/showItem2.jsp");
 			}
 			// deleteは削除
