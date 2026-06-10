@@ -33,6 +33,15 @@ public class ShowItemServlet extends HttpServlet {
                 // Listをリクエストスコープに入れてJSPへフォーワードする
                 request.setAttribute("items", list);
                 gotoPage(request, response, "/list.jsp");
+            } else if (action.equals("detail")) {
+            	int code = Integer.parseInt(request.getParameter("code"));
+                ItemDAO dao = new ItemDAO();
+                ItemBean bean = dao.findByPrimaryKey(code);
+                request.setAttribute("items", bean);
+            	gotoPage(request, response, "/item.jsp");
+            }else if (action.equals("search")) {
+            	String keyword = "";
+            	request.setAttribute("items", keyword);
             } else {
                 request.setAttribute("message", "正しく操作してください。");
                 gotoPage(request, response, "/errInternal.jsp");
