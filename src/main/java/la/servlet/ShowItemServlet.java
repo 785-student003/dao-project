@@ -9,7 +9,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import la.bean.CategoryBean;
 import la.bean.ItemBean;
 import la.dao.DAOException;
@@ -28,6 +27,7 @@ public class ShowItemServlet extends HttpServlet {
                 gotoPage(request, response, "/top.jsp");
             } else if (action.equals("list")) {
                 int categoryCode = Integer.parseInt(request.getParameter("code"));
+                //DAOのインスタンス化
                 ItemDAO dao = new ItemDAO();
                 List<ItemBean> list = dao.findByCategory(categoryCode);
                 // Listをリクエストスコープに入れてJSPへフォーワードする
@@ -56,7 +56,7 @@ public class ShowItemServlet extends HttpServlet {
             // カテゴリ一覧は最初にアプリケーションスコープへ入れる
             ItemDAO dao = new ItemDAO();
             List<CategoryBean> list = dao.findAllCategory();
-            getServletContext().setAttribute("categories", list);
+            getServletContext().setAttribute("categories", list);//アプリケーションスコープにカテゴリリストを登録
         } catch (DAOException e) {
             e.printStackTrace();
             throw new ServletException();

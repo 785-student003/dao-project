@@ -12,7 +12,7 @@ import la.bean.CategoryBean;
 import la.bean.ItemBean;
 
 public class ItemDAO {
-    // URL、ユーザ名、パスワードの準備
+    // URL、ユーザ名、パスワードの準備：データベース接続情報
     private String url = "jdbc:postgresql:sample";
     private String user = "student";
     private String pass = "himitu";
@@ -63,7 +63,7 @@ public class ItemDAO {
              Connection con = DriverManager.getConnection(url, user, pass);
 			 // PreparedStatementオブジェクトの取得
 			 PreparedStatement st = con.prepareStatement(sql);) {
-			// カテゴリの設定
+			// カテゴリの設定：パラメータバインディング
 			st.setInt(1, categoryCode);
 			
 			try (// SQLの実行
